@@ -17,15 +17,31 @@ EXCLUDE_COLS = [
 ]
 
 
+def fold_tempo(s: pd.Series, unit: int = 1) -> pd.Series:
+    """Map tempo into the 90-180 BPM octave; 0 counts as missing."""
+    low, high = 90 * unit, 180 * unit
+    s = s.where(s > 0).astype(float)
+    s = s.where(~(s < low), s * 2)
+    return s.where(~(s >= high), s / 2)
+
+
 def merge_sources(metadata: pd.DataFrame,
                   audio_features: pd.DataFrame) -> pd.DataFrame:
     df = metadata.merge(audio_features, on="id", how="inner")
     assert df["id"].nunique() == len(df), "Duplicate track IDs after merge - !"
+    df["bpm"] = fold_tempo(df["bpm"], unit=100)  # Rekordbox: hundredths
+    df["librosa_bpm"] = fold_tempo(df["librosa_bpm"])
     return df
 
 
+AUDIO_PREFIXES = ("mfcc_", "spectral_", "rms_", "zcr_", "chroma_", "onset_")
+AUDIO_COLS = {"bpm", "librosa_bpm", "mid_frequency_weight",
+              "sub_bass_ratio", "hf_texture", "rhythmic_regularity"}
+
+
 def select_feature_columns(df: pd.DataFrame) -> list[str]:
-    return [c for c in df.columns if c not in EXCLUDE_COLS]
+    return [c for c in df.columns
+            if c.startswith(AUDIO_PREFIXES) or c in AUDIO_COLS]
 
 
 def fill_missing(df: pd.DataFrame,
