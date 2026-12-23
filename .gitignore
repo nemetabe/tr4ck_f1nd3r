@@ -224,3 +224,25 @@ __marimo__/
 .DS_Store 
 .ds
 
+
+/data/
+*.pkl
+.DS_Store
+pyvenv.cfg
+/bin/
+/lib/
+/include/
+*.mp3
+*.flac
+*.wav
+*.aiff
+*.m4a
+*.csv
+*.m3u8
+*.npy
+*.db
+scripts/bin/
+scripts/lib/
+scripts/include/
+__pycache__/
+*.pyc

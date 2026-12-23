@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tr4ck_f1nd3r"
+version = "0.1.0"
+description = "Audio ingestion, feature extraction, and discovery pipeline for spring project #zongz"
+requires-python = ">=3.11"
+dependencies = [
+    "pyrekordbox>=0.4",
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.4",
+    "typer>=0.12",
+    # madmom intentionally not a hard dependency: it's unmaintained
+    # and can be finicky to install. features/rhythm.py degrades
+    # gracefully (madmom_bpm returns None) if it's missing. Install
+    # via `pip install madmom` if you want it; see rhythm.py's
+    # docstring for the bug this fixes vs. your original notebook.
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tr4ck_f1nd3r"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
