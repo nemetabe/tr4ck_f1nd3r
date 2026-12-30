@@ -16,6 +16,8 @@ dependencies = [
     "scikit-learn>=1.4",
     "typer>=0.12",
     "tqdm>=4.66",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
     # madmom intentionally not a hard dependency: it's unmaintained
     # and can be finicky to install. features/rhythm.py degrades
     # gracefully (madmom_bpm returns None) if it's missing. Install
@@ -27,6 +29,7 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "ruff>=0.4",
+    "httpx>=0.27",
 ]
 
 [tool.hatch.build.targets.wheel]
