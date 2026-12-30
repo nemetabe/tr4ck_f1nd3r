@@ -34,3 +34,6 @@ packages = ["src/tr4ck_f1nd3r"]
 [tool.ruff]
 line-length = 100
 src = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]  # the virtualenv lives in this folder too
