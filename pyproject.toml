@@ -15,6 +15,7 @@ dependencies = [
     "pandas>=2.2",
     "scikit-learn>=1.4",
     "typer>=0.12",
+    "tqdm>=4.66",
     # madmom intentionally not a hard dependency: it's unmaintained
     # and can be finicky to install. features/rhythm.py degrades
     # gracefully (madmom_bpm returns None) if it's missing. Install

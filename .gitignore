@@ -247,3 +247,6 @@ scripts/lib/
 scripts/include/
 __pycache__/
 *.pyc
+
+# Third-party tutorial notebooks, kept local only
+notebooks/materials/
