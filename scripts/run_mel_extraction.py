@@ -13,7 +13,9 @@ MAX_SECONDS = 3600.0  # longer than any track, so the whole file is read
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--csv", type=Path, default=Path("data/processed/rekordbox_tracks.csv"))
+    ap.add_argument("--csv",
+                    type=Path,
+                    default=Path("data/processed/rekordbox_tracks.csv"))
     ap.add_argument("--root", type=Path, default=Path("data/mel"))
     ap.add_argument("--min-plays", type=int, default=0)
     ap.add_argument("--limit", type=int)
@@ -21,7 +23,8 @@ def main() -> None:
 
     df = pd.read_csv(args.csv)
     df = df[df["play_count"].fillna(0) >= args.min_plays]
-    df = df[df["file_path"].map(lambda p: isinstance(p, str) and Path(p).is_file())]
+    df = df[df["file_path"]
+            .map(lambda p: isinstance(p, str) and Path(p).is_file())]
     if args.limit:
         df = df.head(args.limit)
 
