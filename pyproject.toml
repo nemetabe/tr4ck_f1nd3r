@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Audio ingestion, feature extraction, and discovery pipeline for spring project #zongz"
 requires-python = ">=3.11"
 dependencies = [
-    "pyrekordbox>=0.4",
+    "pyrekordbox>=0.5",
     "librosa>=0.10",
     "soundfile>=0.12",
     "numpy>=1.26",
